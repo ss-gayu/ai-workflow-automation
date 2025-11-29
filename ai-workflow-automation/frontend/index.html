@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>AI Workflow Automation UI</title></head>
+<body>
+<h1>AI Workflow Automation — Demo UI</h1>
+<textarea id="text" rows="8" cols="80">Paste text here to summarize...</textarea><br/>
+<select id="task"><option value="summarize">Summarize</option><option value="extract">Extract</option></select>
+<button id="run">Run</button>
+<pre id="out"></pre>
+<script>
+document.getElementById('run').onclick = async () => {
+  const text = document.getElementById('text').value;
+  const task = document.getElementById('task').value;
+  const res = await fetch('/api/workflows/run', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({task, text})
+  });
+  const j = await res.json();
+  document.getElementById('out').textContent = JSON.stringify(j,null,2);
+};
+</script>
+</body>
+</html>
